@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAND Interiors - UI Recreation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Utility */
+        .btn-purple {
+            background-color: #5A3D7C;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: opacity 0.3s;
+        }
+
+        .btn-purple:hover {
+            opacity: 0.9;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
+            gap: 40px;
+        }
+
+        .hero-image {
+            flex: 1.2;
+        }
+
+        .hero-content {
+            flex: 0.8;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Features Section */
+        .features {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .features h2 {
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .feature-item {
+            flex: 1;
+        }
+
+        .feature-icon {
+            width: 40px;
+            margin: 0 auto 15px;
+            color: #5A3D7C;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background-color: #f9f9f9;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .steps-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .steps-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .steps-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            margin-bottom: 25px;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #5A3D7C;
+        }
+
+        .steps-image {
+            flex: 1;
+        }
+
+        /* Blog Section */
+        .blogs {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .blogs h2 {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .blog-card {
+            text-align: left;
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .blog-card h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .blog-card p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .project-img {
+            flex: 1;
+        }
+
+        .project-text {
+            flex: 1;
+        }
+
+        .project-text h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            flex: 1;
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+        }
+
+        .testimonial-card img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        /* Form Section */
+        .contact-form-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .contact-form input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            width: 300px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f4f4f4;
+            padding: 60px 0 20px;
+            font-size: 13px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero, .steps-container, .features-grid, .blog-grid, .projects, .testimonial-grid, .footer-grid {
+                flex-direction: column;
+                grid-template-columns: 1fr;
+            }
+            .nav-links { display: none; }
+            .contact-form { flex-direction: column; align-items: center; }
+            .contact-form input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">LAND Interiors</div>
+                <ul class="nav-links">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="#">Studio</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero container">
+        <div class="hero-image">
+            <img src="./image 15.png" alt="Interior Design">
+        </div>
+        <div class="hero-content">
+            <h1>Get personalized home interiors in just 50 days</h1>
+            <button class="btn-purple">Speak with a consultant</button>
+        </div>
+    </section>
+
+    <section class="features container">
+        <h2>Why LAND Interiors</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">📅</div>
+                <p>50 days or we pay you rent</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🏠</div>
+                <p>1500+ happy customers</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📋</div>
+                <p>300+ design experts</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="steps-section">
+        <div class="container steps-container">
+            <div class="steps-content">
+                <h2>Make your dream interior in <br> 3 easy steps</h2>
+                <div class="step">
+                    <h3>Explore</h3>
+                    <p>Explore more than 10,000+ design ideas with our experts.</p>
+                </div>
+                <div class="step">
+                    <h3>Design</h3>
+                    <p>Complete the designs with detailed thinking and 3D visualization.</p>
+                </div>
+                <div class="step">
+                    <h3>Move-in</h3>
+                    <p>Move in to your dream home with our post-installation services.</p>
+                </div>
+            </div>
+            <div class="steps-image">
+                <img src="./image 16.png" alt="Design Process">
+            </div>
+        </div>
+    </section>
+
+    <section class="blogs container">
+        <h2>Blogs</h2>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img src="./image 1.png" alt="Blog 1">
+                <h4>Modern Interior</h4>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+            <div class="blog-card">
+                <img src="./image 2.png" alt="Blog 2">
+                <h4>Exterior Design</h4>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+            <div class="blog-card">
+                <img src="./image 3.png" alt="Blog 3">
+                <h4>Grey Decor</h4>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+            <div class="blog-card">
+                <img src="./image 4).png" alt="Blog 4">
+                <h4>Compact Home</h4>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+        </div>
+        <button class="btn-purple">View All</button>
+    </section>
+
+    <section class="projects container">
+        <div class="project-img">
+            <img src="./image 17.png" alt="Project">
+        </div>
+        <div class="project-text">
+            <h2>Our Projects</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.</p>
+            <br>
+            <button class="btn-purple">View All</button>
+        </div>
+    </section>
+
+    <section class="testimonials container">
+        <h2>Our Happy Customers</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <img src="./Ellipse 30.png" alt="User">
+                <div>
+                    <strong>Jon Doe</strong>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <img src="./Ellipse 30.png" alt="User">
+                <div>
+                    <strong>Jane Smith</strong>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <img src="./Ellipse 30.png" alt="User">
+                <div>
+                    <strong>Jack Wilson</strong>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-form-section container">
+        <h3>Let's talk about your Dream home</h3>
+        <div class="contact-form">
+            <input type="text" placeholder="Name">
+            <input type="email" placeholder="Email/Phone">
+            <button class="btn-purple">Send</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 15px;">LAND</div>
+                    <p>We introduce ourselves as LAND Interiors and Furniture Design. Specializing in high-end residential interiors.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>What we do</h4>
+                    <ul>
+                        <li>Interior Design</li>
+                        <li>Kitchen</li>
+                        <li>Flooring</li>
+                        <li>Bedroom</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>landinteriors@gmail.com</p>
+                    <p>+91 9988776655</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <p>FB / IG / LI / TW</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LAND Interiors</p>
+                <p>About | Projects | Studio | Blog | Contact</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
